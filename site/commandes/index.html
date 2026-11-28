@@ -610,7 +610,7 @@ function promoPriceText(p){
 function promoStep(p){return p.unit==='€/kg'?0.5:1}
 function promoUnitLabel(p){return p.unit==='€/kg'?'Quantité (kg)':'Nombre de lots'}
 function renderPromotions(list){
-  const active=(Array.isArray(list)?list:[]).filter(p=>p&&p.active).sort((a,b)=>(+a.slot||99)-(+b.slot||99)).slice(0,2);
+  const active=(Array.isArray(list)?list:[]).filter(p=>p&&p.active).sort((a,b)=>(+a.slot||99)-(+b.slot||99));
   if(!active.length){
     if(promoModuleCard) promoModuleCard.style.display='';
     if(promoPanel) promoPanel.style.display='';
