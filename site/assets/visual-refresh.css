@@ -61,3 +61,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  #emStoryToggle{display:block!important;margin:12px auto 0;padding:10px 20px;min-height:44px;border:1px solid #183746;border-radius:8px;background:#183746;color:white;font-size:16px;cursor:pointer}
 }
 @media(min-width:651px){#emStoryToggle{display:none!important}}
+
+/* Keep saved desktop positioning from displacing mobile order headings. */
+@media(max-width:650px){
+ .command-card .command-body h3,.module-grid .module-copy h3{position:static!important;inset:auto!important;translate:none!important;rotate:none!important;scale:none!important;transform:none!important;margin:0 auto!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important;text-align:center!important}
+ .command-card .command-body{position:relative!important;inset:auto!important;translate:none!important;width:100%!important;box-sizing:border-box!important}
+ .product-card[data-index="0"] .title-wrap h3{position:static!important;inset:auto!important;translate:none!important;transform:none!important;margin:0!important;text-align:left!important;font-size:0!important}
+ .product-card[data-index="0"] .title-wrap h3::after{content:"Crevettes Équateur";font-size:18px;font-family:"Josefin Sans",sans-serif;font-weight:600}
+}
