@@ -164,7 +164,7 @@ footer img{width:105px;background:#fff;border-radius:50%} footer p{font-size:12p
   <section class="form-section">
     <div class="section-title"><div class="section-icon">🗓</div><div><h2>Date & heure de retrait</h2><p>Retrait directement auprès de l’équipe EM Poissonnerie.</p></div></div>
     <div class="fields">
-      <label class="field"><span class="field-label">Date de retrait</span><input id="pickupDate" name="pickupDate" type="date" required><div class="hint">Retrait possible les mardi, jeudi et samedi.</div><div class="date-error" id="dateError">Choisissez un mardi, un jeudi ou un samedi.</div></label>
+      <label class="field"><span class="field-label">Date de retrait</span><input id="pickupDate" name="pickupDate" type="date" required><div class="hint">Retrait les mardi, jeudi et samedi, à partir du prochain jour de marché.</div><div class="date-error" id="dateError">Choisissez un prochain mardi, jeudi ou samedi (pas le jour même).</div></label>
       <label class="field"><span class="field-label">Heure de retrait</span><select id="pickupTime" name="pickupTime" required><option value="">Choisir un horaire</option><option value="07:00">07h00</option>
 <option value="07:30">07h30</option>
 <option value="08:00">08h00</option>
@@ -246,10 +246,16 @@ const timeInput=document.getElementById('pickupTime');
 const dateError=document.getElementById('dateError');
 const preview=document.getElementById('pickupPreview');
 
-// Today as minimum selectable date
-const today=new Date();
-const yyyy=today.getFullYear(), mm=String(today.getMonth()+1).padStart(2,'0'), dd=String(today.getDate()).padStart(2,'0');
-dateInput.min=`${yyyy}-${mm}-${dd}`;
+// First future market day, using French local date.
+function refreshPickupMinimum(){
+  const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const get=t=>parts.find(p=>p.type===t).value;
+  const d=new Date(Date.UTC(+get('year'),+get('month')-1,+get('day')));
+  do { d.setUTCDate(d.getUTCDate()+1); } while(![2,4,6].includes(d.getUTCDay()));
+  dateInput.min=d.toISOString().slice(0,10);
+}
+refreshPickupMinimum();
+dateInput.addEventListener('focus',refreshPickupMinimum);
 
 function isPickupDay(value){
   if(!value) return true;
@@ -257,9 +263,10 @@ function isPickupDay(value){
   return [2,4,6].includes(d.getDay());
 }
 function updatePreview(){
-  const valid=isPickupDay(dateInput.value);
+  refreshPickupMinimum();
+  const valid=isPickupDay(dateInput.value) && (!dateInput.value || dateInput.value >= dateInput.min);
   dateError.classList.toggle('show',!!dateInput.value && !valid);
-  dateInput.setCustomValidity(valid?'':'Retrait disponible uniquement le mardi, jeudi ou samedi.');
+  dateInput.setCustomValidity(valid?'':'Retrait disponible uniquement à partir du prochain jour de marché.');
   if(dateInput.value && timeInput.value && valid){
     const d=new Date(dateInput.value+'T12:00:00');
     const formatted=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
