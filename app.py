@@ -52,7 +52,8 @@ def headers(response):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
-    response.headers['X-Robots-Tag'] = 'noindex, nofollow'
+    if request.path not in ('/', '/index.html', '/commandes/', '/commandes/index.html'):
+        response.headers['X-Robots-Tag'] = 'noindex, nofollow'
     if request.path.startswith('/api/') and not request.path.startswith('/api/appearance/media/'):
         response.headers['Cache-Control'] = 'no-store'
     return response
@@ -503,7 +504,19 @@ def google_reviews():
 
 @app.get('/robots.txt')
 def robots():
-    return 'User-agent: *\nDisallow: /\n', 200, {'Content-Type': 'text/plain'}
+    return ('User-agent: *\nDisallow: /api/\nDisallow: /admin\n'
+            'Sitemap: https://commandes.empoissonnerie.com/sitemap.xml\n',
+            200, {'Content-Type': 'text/plain; charset=utf-8'})
+
+
+@app.get('/sitemap.xml')
+def sitemap():
+    return app.response_class(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        '<url><loc>https://commandes.empoissonnerie.com/</loc></url>'
+        '<url><loc>https://commandes.empoissonnerie.com/commandes/</loc></url>'
+        '</urlset>', mimetype='application/xml')
 
 
 APPEARANCE_PAGES = {
@@ -526,6 +539,9 @@ def site_page(name):
         '<script id="emAppearanceBootstrap" type="application/json">' + encoded + '</script>'
     )
     content = render_images((SITE / name).read_text(encoding='utf-8'), page, public['pages'][page]).replace('</head>', bootstrap + '</head>', 1)
+    if name in ('index.html', 'commandes/index.html'):
+        canonical = 'https://commandes.empoissonnerie.com/' + ('commandes/' if name.startswith('commandes/') else '')
+        content = content.replace('</head>', '<link rel="canonical" href="' + canonical + '"></head>', 1)
     if name in ('commandes/informations.html', 'commandes/confirmation.html'):
         content = content.replace('</head>', '<script src="/assets/order-context.js?v=20261126-promo" defer></script></head>', 1)
     return app.response_class(content, mimetype='text/html', headers={'Cache-Control': 'no-store'})
