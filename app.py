@@ -256,7 +256,7 @@ def validate(payload):
         pickup = datetime.strptime(customer['pickupDate'] + ' ' + customer['pickupTime'], '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Paris'))
     except ValueError:
         raise ValueError('invalid_pickup')
-    if day.weekday() not in (1, 3, 5) or pickup <= datetime.now(ZoneInfo('Europe/Paris')):
+    if day.weekday() not in (1, 3, 5) or day <= datetime.now(ZoneInfo('Europe/Paris')).date():
         raise ValueError('invalid_pickup')
     if not re.fullmatch(r'(0[7-9]|1[0-3]):(00|30)', customer['pickupTime']):
         raise ValueError('invalid_pickup')
