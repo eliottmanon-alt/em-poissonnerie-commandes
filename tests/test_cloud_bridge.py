@@ -63,3 +63,13 @@ class CloudBridgeTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     cloud_bridge.flush(self.store, self.log)
                 opener.assert_not_called()
+
+    def test_database_driver_ready_before_background_transfer_starts(self):
+        import importlib
+        import sys
+        def check_ready(*args):
+            self.assertTrue(callable(sys.modules['psycopg'].connect))
+        with patch('cloud_bridge.start', side_effect=check_ready) as start:
+            import app
+            importlib.reload(app)
+            self.assertGreaterEqual(start.call_count, 1)

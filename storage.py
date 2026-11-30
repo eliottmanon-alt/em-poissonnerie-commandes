@@ -3,6 +3,7 @@ import json
 import os
 import sqlite3
 import time
+import psycopg
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -23,7 +24,6 @@ class Store:
         if self.disabled:
             raise StorageUnavailable('DATABASE_URL required on Render')
         if self.url:
-            import psycopg
             db = psycopg.connect(self.url, connect_timeout=10)
         else:
             self.path.parent.mkdir(parents=True, exist_ok=True)
