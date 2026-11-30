@@ -568,5 +568,9 @@ def static_site(name):
 
 payment_store = payments.register_payments(app, store, validate, make_order_record)
 
+import cloud_bridge
+if os.environ.get('EM_CLOUD_SITE_TOKEN'):
+    cloud_bridge.start(store, app.logger)
+
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=int(os.environ.get('PORT', '8765')))

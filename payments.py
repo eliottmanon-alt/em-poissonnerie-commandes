@@ -139,6 +139,8 @@ class Payments:
                                (record['id'],role,'pending'))
             self.store.run(db, 'UPDATE em_payment_attempts SET order_id=?,session_id=? WHERE ref=?',
                            (record['id'],session['id'],ref))
+            from cloud_bridge import enqueue
+            enqueue(self.store, db, record)
             return record
 
 

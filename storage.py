@@ -58,6 +58,8 @@ class Store:
                 roles = ['professional'] + (['customer'] if record['customer'].get('email') else [])
                 for role in roles:
                     self.run(db, 'INSERT INTO em_order_mail (order_id,role,state) VALUES (?,?,?) ON CONFLICT(order_id,role) DO NOTHING', (record['id'], role, 'pending'))
+            from cloud_bridge import enqueue
+            enqueue(self, db, saved)
             return saved, saved['id'] == record['id']
 
     def orders(self):

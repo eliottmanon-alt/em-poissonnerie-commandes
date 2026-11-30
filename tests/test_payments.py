@@ -130,6 +130,10 @@ class DepositTest(unittest.TestCase):
         self.assertNotIn('email',json.dumps(status))
         outbox=self.module.store.pending_mail()
         self.assertEqual(len(outbox),1)
+        with self.module.store.connect() as db:
+            events = self.module.store.run(db, 'SELECT payload FROM em_cloud_events').fetchall()
+        self.assertEqual(len(events), 1)
+        self.assertEqual(json.loads(events[0][0])['order']['id'], record['id'])
 
     def test_forged_stale_and_wrong_amount_events_rejected(self):
         self.checkout()
@@ -149,6 +153,9 @@ class DepositTest(unittest.TestCase):
         status=self.client.get('/api/payments/status?session_id='+self.session['id'])
         self.assertFalse(status.json['paid'])
         self.assertEqual(self.module.store.orders(),[])
+        with self.module.store.connect() as db:
+            tables = db.execute("SELECT name FROM sqlite_master WHERE name='em_cloud_events'").fetchall()
+        self.assertEqual(tables, [])
         self.mail.assert_not_called()
 
     def test_provider_failure_keeps_order_unconfirmed_and_retry_key(self):
