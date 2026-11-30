@@ -117,7 +117,13 @@ footer img{width:105px;background:#fff;border-radius:50%} footer p{font-size:12p
 </style>
 <link rel="stylesheet" href="../assets/admin/admin.css">
 <link rel="stylesheet" href="../assets/visual-refresh.css?v=20261126">
-<style>[hidden]{display:none!important}</style></head>
+<style>[hidden]{display:none!important}</style><style id="em-header-phones">
+.header-inner > .em-header-contact{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px}
+.header-inner > .em-header-contact > .em-phone{border:0;padding:0;border-radius:0;font-size:13px;line-height:1.35;white-space:nowrap;letter-spacing:normal}
+.header-inner > .em-header-contact > .em-phone:hover{text-decoration:underline}
+@media(max-width:960px){.header-inner > .em-header-contact{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;border-left:0;padding:8px 8px 10px}.header-inner > .em-header-contact > a:first-child{padding:5px 10px;font-size:12px}.header-inner > .em-header-contact > .em-phone{font-size:12px}}
+</style>
+</head>
 <body>
 <div class="topbar">ELIOTT, MANON &amp; LEUR ÉQUIPE VOUS ACCUEILLENT AUX HALLES DE ROCHEFORT • MARDI, JEUDI &amp; SAMEDI • 7H–14H</div>
 
@@ -128,7 +134,7 @@ footer img{width:105px;background:#fff;border-radius:50%} footer p{font-size:12p
 <a class="nav-item" href="/#gamme"><span class="nav-title">Notre gamme de produits</span><span class="nav-sub">Poissons, coquillages, fumé &amp; traiteur</span></a>
 <a class="nav-item active" href="/commandes/index.html"><span class="nav-title">Commandes en ligne</span><span class="nav-sub">Plateaux personnalisés &amp; promotions</span></a>
 </nav>
-<div class="header-contact"><a href="/#contact">Contactez-nous</a></div>
+<div class="header-contact em-header-contact"><a href="/#contact">Contactez-nous</a><a class="em-phone" href="tel:+33762519040">Manon : 07 62 51 90 40</a><a class="em-phone" href="tel:+33760315560">Eliott : 07 60 31 55 60</a></div>
 </div></header>
 
 <main>
