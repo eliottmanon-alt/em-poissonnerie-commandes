@@ -568,6 +568,9 @@ def static_site(name):
 
 payment_store = payments.register_payments(app, store, validate, make_order_record)
 
+from cloud_connector import bp as cloud_connector_bp
+app.register_blueprint(cloud_connector_bp)
+
 import cloud_bridge
 if os.environ.get('EM_CLOUD_SITE_TOKEN'):
     cloud_bridge.start(store, app.logger)
