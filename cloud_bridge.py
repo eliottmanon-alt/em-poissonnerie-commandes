@@ -21,12 +21,22 @@ def flush(store,logger):
  for event,payload in rows:
   state='pending'
   try:
-   req=urllib.request.Request(url+'/v1/site-orders',data=payload.encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'},method='POST')
+   req=urllib.request.Request(url+'/v1/site-orders',data=payload.encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json','Accept':'application/json','User-Agent':'EM-Poissonnerie-Cloud/1.2.4'},method='POST')
    with urllib.request.build_opener(NoRedirect()).open(req,timeout=12) as response:
     if json.load(response).get('ok'):state='accepted'
   except urllib.error.HTTPError as e:
    if e.code==409:state='conflict'
-   logger.warning('Cloud order transfer awaiting retry (HTTP %s)',e.code)
+   detail='upstream_refusal'
+   try:
+    raw=e.read(4096).decode('utf-8','replace')
+    if 'application/json' in e.headers.get('Content-Type',''):
+     reason=json.loads(raw).get('error')
+     if reason in ('Forbidden','Unauthorized','Payment not confirmed','Bad order'):
+      detail=reason
+    elif '<html' in raw.lower() or '<!doctype' in raw.lower():
+     detail='edge_html_refusal'
+   except Exception:pass
+   logger.warning('Cloud order transfer awaiting retry (HTTP %s, %s)',e.code,detail)
   except Exception:logger.warning('Cloud order transfer awaiting retry')
   with store.connect() as db:store.run(db,'UPDATE em_cloud_events SET state=?,attempt=attempt+1 WHERE event=?',(state,event))
 
