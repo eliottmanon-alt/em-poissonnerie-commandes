@@ -272,7 +272,7 @@ def validate(payload):
         raise ValueError('invalid_special_request')
     # Older pages submitted special pieces as unpriced requests. Convert each
     # to one priced item, while rejecting a duplicate line for the same piece.
-    item_names = {x.get('name') for x in items if isinstance(x, dict)}
+    item_names = {x.get('name') for x in items if isinstance(x, dict) and isinstance(x.get('name'), str)}
     if any(name in item_names for name in special):
         raise ValueError('duplicate_special_item')
     items_to_normalize = list(items) + [{'name': name, 'quantity': 1} for name in special]
