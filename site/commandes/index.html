@@ -518,8 +518,8 @@ h1,h2,h3,h4,.nav-title,.fact strong,.maison-item strong {font-family:"Poiret One
 </div>
 <div class="card-body">
 <div class="title-wrap"><h3>Araignée cuite ½</h3></div>
-<div class="portion"><span>Selon saison &amp; approvisionnement</span></div>
-<div class="special-action"><button class="ask-btn" type="button">Ajouter à la demande</button></div>
+<div class="portion"><strong>8,00 €</strong><span>par demi-pièce</span></div>
+<div class="card-actions special-action"><div><label class="qty-label" for="special-araignee">Quantité</label><div class="qty"><button class="special-minus" type="button" aria-label="Retirer une demi-araignée">−</button><input id="special-araignee" class="special-qty" type="number" min="0" max="1000" value="0"><button class="special-plus" type="button" aria-label="Ajouter une demi-araignée">+</button></div></div><strong class="line-total">0,00 €</strong></div>
 </div>
 </article>
 <article class="product-card special-product">
@@ -529,8 +529,8 @@ h1,h2,h3,h4,.nav-title,.fact strong,.maison-item strong {font-family:"Poiret One
 </div>
 <div class="card-body">
 <div class="title-wrap"><h3>Homard cuit ½</h3></div>
-<div class="portion"><span>Selon approvisionnement</span></div>
-<div class="special-action"><button class="ask-btn" type="button">Ajouter à la demande</button></div>
+<div class="portion"><strong>16,00 €</strong><span>par demi-pièce</span></div>
+<div class="card-actions special-action"><div><label class="qty-label" for="special-homard">Quantité</label><div class="qty"><button class="special-minus" type="button" aria-label="Retirer un demi-homard">−</button><input id="special-homard" class="special-qty" type="number" min="0" max="1000" value="0"><button class="special-plus" type="button" aria-label="Ajouter un demi-homard">+</button></div></div><strong class="line-total">0,00 €</strong></div>
 </div>
 </article>
 <article class="product-card special-product">
@@ -540,8 +540,8 @@ h1,h2,h3,h4,.nav-title,.fact strong,.maison-item strong {font-family:"Poiret One
 </div>
 <div class="card-body">
 <div class="title-wrap"><h3>Langouste cuite ½</h3></div>
-<div class="portion"><span>Selon approvisionnement</span></div>
-<div class="special-action"><button class="ask-btn" type="button">Ajouter à la demande</button></div>
+<div class="portion"><strong>18,00 €</strong><span>par demi-pièce</span></div>
+<div class="card-actions special-action"><div><label class="qty-label" for="special-langouste">Quantité</label><div class="qty"><button class="special-minus" type="button" aria-label="Retirer une demi-langouste">−</button><input id="special-langouste" class="special-qty" type="number" min="0" max="1000" value="0"><button class="special-plus" type="button" aria-label="Ajouter une demi-langouste">+</button></div></div><strong class="line-total">0,00 €</strong></div>
 </div>
 </article></div>
 </div>
@@ -555,7 +555,7 @@ h1,h2,h3,h4,.nav-title,.fact strong,.maison-item strong {font-family:"Poiret One
 </div>
 <div class="per-person-total"><span>Prix moyen par convive</span><strong id="perPersonTotal">0,00 €</strong></div>
 <div class="cart-items" id="cartItems"><div class="cart-empty">Votre sélection apparaîtra ici.</div></div>
-<div class="total-row"><span>Coût total du plateau</span><strong id="grandTotal">0,00 €</strong></div>
+<div class="total-row"><span>Total de la commande</span><strong id="grandTotal">0,00 €</strong></div>
 <div class="progress-wrap">
 <div class="progress-label"><span>Objectif bouteille offerte : 80 €</span><strong id="progressValue">0 %</strong></div>
 <div class="progress"><div id="giftProgress"></div></div>
@@ -596,6 +596,8 @@ h1,h2,h3,h4,.nav-title,.fact strong,.maison-item strong {font-family:"Poiret One
 <footer><div class="footer-inner"><div><img alt="EM Poissonnerie" src="../assets/embedded/4fea9353698d0494.png"/><p>EM Poissonnerie<br/>Halles de Rochefort</p></div><div class="footer-links"><a class="footer-link" href="/#histoire"><span>Notre histoire</span></a><a class="footer-link" href="/#gamme"><span>Notre gamme</span></a><a class="footer-link" href="/commandes/index.html"><span>Commandes en ligne</span></a><a class="footer-link" href="/#contact"><span>Contact</span></a><span>Avis Google</span></div></div></footer>
 <script>
 const products=[{"name": "Crevettes Équateur", "unit": "5 pcs", "price": 2.5, "key": "crevettes_eq", "cat": "crustaces", "tags": [], "per_person": true}, {"name": "Crevettes Madagascar", "unit": "5 pcs", "price": 4.0, "key": "crevettes_mad", "cat": "crustaces", "tags": [{"text": "Label Rouge", "type": "label"}], "per_person": true}, {"name": "Crevettes grises", "unit": "100 g", "price": 3.9, "key": "crevettes_grises", "cat": "crustaces", "tags": [{"text": "Pêche française", "type": "text"}], "per_person": true}, {"name": "Gambas", "unit": "1 pc", "price": 7.0, "key": "gambas", "cat": "crustaces", "tags": [], "per_person": true}, {"name": "Bulots cuits", "unit": "10 pcs", "price": 2.0, "key": "bulots", "cat": "coquillages", "tags": [{"text": "Cuisson maison", "type": "house"}], "per_person": true}, {"name": "Bigorneaux cuits", "unit": "100 g", "price": 2.5, "key": "bigorneaux", "cat": "coquillages", "tags": [{"text": "Cuisson maison", "type": "house"}], "per_person": true}, {"name": "Pinces de tourteaux", "unit": "2 pcs", "price": 8.0, "key": "pinces_tourteaux", "cat": "crustaces", "tags": [], "per_person": true}, {"name": "Langoustines cuites", "unit": "5 pcs", "price": 4.0, "key": "langoustines", "cat": "crustaces", "tags": [{"text": "Cuisson maison", "type": "house"}], "per_person": true}, {"name": "Tourteau cuit", "unit": "½ pièce", "price": 8.0, "key": "tourteau", "cat": "crustaces", "tags": [], "per_person": true}, {"name": "Palourdes", "unit": "6 pcs", "price": 2.0, "key": "palourdes", "cat": "coquillages", "tags": [], "per_person": true}, {"name": "Huîtres", "unit": "6 pcs", "price": 4.0, "key": "huitres", "cat": "coquillages", "tags": [], "per_person": true}, {"name": "Gravlax", "unit": "2 tranches", "price": 6.0, "key": "gravlax", "cat": "fume", "tags": [{"text": "Label Rouge", "type": "label"}, {"text": "Fait maison", "type": "house"}], "per_person": true}, {"name": "Saumon fumé", "unit": "1 tranche", "price": 6.0, "key": "saumon_fume", "cat": "fume", "tags": [{"text": "Label Rouge", "type": "label"}, {"text": "Fait maison", "type": "house"}], "per_person": true}, {"name": "Mayo citron", "unit": "1 pot", "price": 3.9, "key": "mayo_citron", "cat": "sauces", "tags": [{"text": "Fait maison", "type": "house"}], "per_person": false}, {"name": "Mayo salicorne", "unit": "1 pot", "price": 3.9, "key": "mayo_salicorne", "cat": "sauces", "tags": [{"text": "Fait maison", "type": "house"}], "per_person": false}, {"name": "Aïoli", "unit": "1 pot", "price": 3.9, "key": "aioli", "cat": "sauces", "tags": [{"text": "Fait maison", "type": "house"}], "per_person": false}, {"name": "Jean Dellac Sauvignon", "unit": "1 bouteille", "price": 7.9, "key": "vin", "cat": "extras", "tags": [], "per_person": false}, {"name": "Soupe de poissons artisanale", "unit": "1 bocal de 800 ml", "price": 7.9, "key": "soupe_poisson", "cat": "extras", "tags": [], "per_person": false}];
+const specialProducts=[{"name":"Araignée cuite ½","unit":"½ pièce","price":8,"key":"araignee_cuite_demi"},{"name":"Homard cuit ½","unit":"½ pièce","price":16,"key":"homard_cuit_demi"},{"name":"Langouste cuite ½","unit":"½ pièce","price":18,"key":"langouste_cuite_demi"}];
+const specialRows=[...document.querySelectorAll('.special-product')];
 const rows=[...document.querySelectorAll('.product-card[data-index]')];
 const guests=document.getElementById('guests');
 const promoModuleCard=document.querySelector('.module-card[data-module="promo"]');
@@ -674,11 +676,11 @@ function money(v){return v.toLocaleString('fr-FR',{minimumFractionDigits:2,maxim
 
 function currentOrder(){
  const plate=rows.map((card,i)=>{const q=Math.min(1000,Math.max(0,parseInt(card.querySelector('input').value,10)||0));return {name:products[i].name,unit:products[i].unit,price:products[i].price,quantity:q,lineTotal:q*products[i].price};}).filter(x=>x.quantity);
- const specialRequests=[...document.querySelectorAll('.special-product .ask-btn.added')].map(btn=>btn.closest('.special-product')?.querySelector('h3')?.textContent?.trim()).filter(Boolean);
+ const specials=specialRows.map((card,i)=>{const q=Math.min(1000,Math.max(0,parseInt(card.querySelector('.special-qty').value,10)||0));const p=specialProducts[i];return {name:p.name,unit:p.unit,price:p.price,quantity:q,lineTotal:q*p.price,special:true};}).filter(x=>x.quantity);
  const plateauTotal=plate.reduce((n,x)=>n+x.lineTotal,0);
- const items=[...plate,...promoItems],total=items.reduce((n,x)=>n+x.lineTotal,0);
- const g=plate.length||specialRequests.length?Math.max(1,Math.min(1000,parseInt(guests.value,10)||1)):1;
- return {guests:g,items,specialRequests,total,average:plateauTotal/g,giftUnlocked:plateauTotal>=80,plateauTotal};
+ const items=[...plate,...promoItems,...specials],total=items.reduce((n,x)=>n+x.lineTotal,0);
+ const g=plate.length||specials.length?Math.max(1,Math.min(1000,parseInt(guests.value,10)||1)):1;
+ return {guests:g,items,specialRequests:[],total,average:plateauTotal/g,giftUnlocked:plateauTotal>=80,plateauTotal};
 }
 function syncBasket(){
  const order=currentOrder();
@@ -694,20 +696,28 @@ function updateCart(){
    card.querySelector('.line-total').textContent=money(line);
    if(q>0)selected.push({name:products[i].name,q,unit:products[i].unit,line});
  });
+ const plateauTotal=total;
+ specialRows.forEach((card,i)=>{
+   const input=card.querySelector('.special-qty');
+   let q=parseInt(input.value||'0',10); if(isNaN(q)||q<0)q=0; q=Math.min(1000,q); input.value=q;
+   const product=specialProducts[i],line=q*product.price; total+=line; count+=q;
+   card.querySelector('.line-total').textContent=money(line);
+   if(q>0)selected.push({name:product.name,q,unit:product.unit,line,special:true});
+ });
  const g=Math.max(1,parseInt(guests.value||'1',10));
- const avg=total/g;
+ const avg=plateauTotal/g;
  document.getElementById('guestSummary').textContent=g;
  document.getElementById('itemCount').textContent=count;
  document.getElementById('perPersonTotal').textContent=money(avg);
  document.getElementById('grandTotal').textContent=money(total);
 
- const pct=Math.min(100,Math.round(total/80*100));
+ const pct=Math.min(100,Math.round(plateauTotal/80*100));
  document.getElementById('progressValue').textContent=pct+' %';
  document.getElementById('giftProgress').style.width=pct+'%';
- const giftReached = total >= 80;
+ const giftReached = plateauTotal >= 80;
  document.getElementById('giftBox').textContent=giftReached
    ? 'Bouteille offerte : le seuil de 80 € est atteint.'
-   : 'Encore '+money(80-total)+' pour profiter de la bouteille offerte.';
+   : 'Encore '+money(80-plateauTotal)+' pour profiter de la bouteille offerte.';
  const giftReward=document.getElementById('giftReward');
  if(giftReward){
    const wasUnlocked=giftReward.classList.contains('unlocked');
@@ -733,18 +743,19 @@ rows.forEach(card=>{
  input.addEventListener('input',updateCart);
 });
 guests.addEventListener('input',updateCart);
+specialRows.forEach((card,i)=>{
+ const input=card.querySelector('.special-qty');
+ card.querySelector('.special-plus').onclick=()=>{input.value=Math.min(1000,(+input.value||0)+1);updateCart()};
+ card.querySelector('.special-minus').onclick=()=>{input.value=Math.max(0,(+input.value||0)-1);updateCart()};
+ input.addEventListener('input',updateCart);
+});
 
 document.querySelectorAll('.filter').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
  const f=btn.dataset.filter;rows.forEach(card=>card.classList.toggle('hidden',f!=='all'&&card.dataset.cat!==f));
 });
 
-document.querySelectorAll('.ask-btn').forEach(btn=>btn.onclick=()=>{
- const on=!btn.classList.contains('added');
- btn.classList.toggle('added',on);
- btn.textContent=on?'✓ Ajouté à la demande':'Ajouter à la demande';
- updateCart();
-});
+
 
 function openModule(name){
  if(!['plateaux','promo'].includes(name))return;
@@ -761,13 +772,13 @@ openModule(location.hash.slice(1));
 
 function proceed(){
  const order=currentOrder();
- if(!order.items.length&&!order.specialRequests.length){alert('Ajoutez au moins un article au panier.');return;}
+ if(!order.items.length){alert('Ajoutez au moins un article au panier.');return;}
  localStorage.setItem('emPoissonnerieOrder',JSON.stringify(order));
  localStorage.removeItem('emPoissonnerieCheckout');
  window.location.href='informations.html';
 }
 document.getElementById('continueBtn').onclick=proceed;
-window.emCartBuilder={proceed,remove(item){if(item.promoId)promoItems=promoItems.filter(x=>x.promoId!==item.promoId);else if(item.special){const btn=[...document.querySelectorAll('.special-product .ask-btn')].find(b=>b.closest('.special-product').querySelector('h3').textContent.trim()===item.name);if(btn){btn.classList.remove('added');btn.textContent='Ajouter à la demande';}}else{const i=products.findIndex(p=>p.name===item.name);if(i>=0)rows[i].querySelector('input').value=0;}updateCart();},module(name){history.replaceState(null,'','#'+name);openModule(name);}};
+window.emCartBuilder={proceed,remove(item){if(item.promoId)promoItems=promoItems.filter(x=>x.promoId!==item.promoId);else if(item.special){const i=specialProducts.findIndex(p=>p.name===item.name);if(i>=0)specialRows[i].querySelector('.special-qty').value=0;}else{const i=products.findIndex(p=>p.name===item.name);if(i>=0)rows[i].querySelector('input').value=0;}updateCart();},module(name){history.replaceState(null,'','#'+name);openModule(name);}};
 function setBasketOpen(open){window.emSiteBasket?.open(open);}
 // Clear a receipt left in the active cart by the previous deployed version.
 try {
@@ -786,17 +797,15 @@ if(savedOrder){
       promoItems=restored.items.filter(x=>x.promoId);
       if(restored.guests) guests.value=restored.guests;
       rows.forEach((card,i)=>{
-        const found=restored.items.find(x=>!x.promoId&&x.name===products[i].name);
+        const found=restored.items.find(x=>!x.promoId&&!x.special&&x.name===products[i].name);
         if(found) card.querySelector('input').value=found.quantity||0;
       });
-      if(Array.isArray(restored.specialRequests)){
-        document.querySelectorAll('.special-product').forEach(card=>{
-          const name=card.querySelector('h3')?.textContent?.trim();
-          const btn=card.querySelector('.ask-btn');
-          const on=restored.specialRequests.includes(name);
-          if(btn){btn.classList.toggle('added',on);btn.textContent=on?'✓ Ajouté à la demande':'Ajouter à la demande';}
-        });
-      }
+      specialRows.forEach((card,i)=>{
+        const name=specialProducts[i].name;
+        const found=restored.items.find(x=>x.special&&x.name===name);
+        const legacy=(restored.specialRequests||[]).includes(name);
+        card.querySelector('.special-qty').value=found?.quantity|| (legacy?1:0);
+      });
     }
   }catch(e){}
 }
@@ -805,7 +814,7 @@ updateCart();
 </script>
 <script src="../assets/admin/admin.js"></script>
 <script src="../assets/mobile-order.js?v=20261124"></script>
-<script defer src="/assets/site-basket.js?v=20261130-stack"></script>
+<script defer src="/assets/site-basket.js?v=20261203-special-priced"></script>
 <script>
 (()=>{
  const mq=matchMedia('(max-width:650px)');

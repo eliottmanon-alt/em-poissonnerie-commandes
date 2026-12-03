@@ -187,7 +187,7 @@ if(customer.pickupDate){
 }
 
 const items=order.items||[];
-const plateauItems=items.filter(x=>!x.promoId);
+const plateauItems=items.filter(x=>!x.promoId&&!x.special);
 const hasPlateau=plateauItems.length>0||(order.specialRequests||[]).length>0;
 const plateauTotal=plateauItems.reduce((n,x)=>n+Number(x.lineTotal||0),0);
 if(!hasPlateau){document.getElementById('comment').closest('.detail').hidden=true;document.getElementById('guests').closest('.sumrow').hidden=true;document.getElementById('average').closest('.sumrow').hidden=true;}
@@ -210,8 +210,8 @@ if(!hasPlateau){gift.hidden=true;} else if(plateauTotal>=80){
 document.getElementById('backBtn').onclick=()=>history.back();
 
 </script>
-<script src="../assets/checkout.js"></script>
+<script src="../assets/checkout.js?v=20261203-special-priced"></script>
 <script src="../assets/admin/admin.js"></script>
-<script defer src="/assets/site-basket.js?v=20261130-stack"></script>
+<script defer src="/assets/site-basket.js?v=20261203-special-priced"></script>
 </body>
 </html>

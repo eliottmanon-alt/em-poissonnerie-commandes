@@ -18,7 +18,7 @@
   const info = document.createElement('div');
   info.className = 'em-deposit-info';
   info.hidden = true;
-  info.innerHTML = '<div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><div><h2 style="margin:0;font:700 21px Arial,sans-serif">Paiement sécurisé • Acompte de 20 %</h2><p>Pour réserver vos produits frais et préparer votre commande, nous demandons un acompte de 20 %.</p></div></div><dl><div><dt>À payer maintenant</dt><dd id="emDepositAmount"></dd></div><div><dt>Solde au retrait</dt><dd id="emBalanceAmount"></dd></div></dl><p class="em-deposit-security"><b>Paiement par carte sécurisé via Stripe.</b> Le reste est à régler au retrait, par carte ou en espèces.</p><p class="em-deposit-special" hidden>Les pièces sur demande, dont le prix reste à confirmer, ne sont pas incluses dans le calcul de l’acompte.</p><p class="em-deposit-email" hidden>Une adresse e-mail est nécessaire pour recevoir la confirmation après paiement.</p>';
+  info.innerHTML = '<div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><div><h2 style="margin:0;font:700 21px Arial,sans-serif">Paiement sécurisé • Acompte de 20 %</h2><p>Pour réserver vos produits frais et préparer votre commande, nous demandons un acompte de 20 %.</p></div></div><dl><div><dt>À payer maintenant</dt><dd id="emDepositAmount"></dd></div><div><dt>Solde au retrait</dt><dd id="emBalanceAmount"></dd></div></dl><p class="em-deposit-security"><b>Paiement par carte sécurisé via Stripe.</b> Le reste est à régler au retrait, par carte ou en espèces.</p><p class="em-deposit-special" hidden>Les pièces spéciales sélectionnées sont incluses dans le total et l’acompte.</p><p class="em-deposit-email" hidden>Une adresse e-mail est nécessaire pour recevoir la confirmation après paiement.</p>';
   info.style.cssText='font-family:Arial,sans-serif;background:#e8f1f5;border:1px solid #b6cbd6;border-radius:12px;padding:22px;margin:0 0 24px;color:#183748;';
   info.querySelectorAll('p,dt,dd,b').forEach(el=>{el.style.fontFamily='Arial,sans-serif';el.style.fontWeight='500';});
   const grid=document.querySelector('.confirm-grid');
@@ -117,7 +117,7 @@
         const deposit = Math.round(total * .2);
         document.getElementById('emDepositAmount').textContent = moneyCents(deposit);
         document.getElementById('emBalanceAmount').textContent = moneyCents(total - deposit);
-        info.querySelector('.em-deposit-special').hidden = !(order.specialRequests || []).length;
+        info.querySelector('.em-deposit-special').hidden = !(order.items || []).some(item => item.special);
         info.querySelector('.em-deposit-email').hidden = !!customer.email;
         button.textContent = 'Payer l’acompte de ' + moneyCents(deposit);
         if (notice) notice.textContent = 'Votre commande est validée après paiement de l’acompte. Une confirmation vous sera envoyée par e-mail.';

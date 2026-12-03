@@ -224,7 +224,7 @@ const money=v=>Number(v||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maxi
 const stored=localStorage.getItem('emPoissonnerieOrder');
 const order=stored?JSON.parse(stored):{guests:4,items:[],total:0,average:0,giftUnlocked:false};
 
-const plateauItems=(order.items||[]).filter(x=>!x.promoId);
+const plateauItems=(order.items||[]).filter(x=>!x.promoId&&!x.special);
 const hasPlateau=plateauItems.length>0||(order.specialRequests||[]).length>0;
 const plateauTotal=plateauItems.reduce((n,x)=>n+Number(x.lineTotal||0),0);
 if(!hasPlateau){document.getElementById('comment').closest('label').hidden=true;document.getElementById('sumGuests').closest('.summary-meta').hidden=true;document.getElementById('sumAverage').closest('.avg-box').hidden=true;}
@@ -306,6 +306,6 @@ document.getElementById('customerForm').addEventListener('submit',e=>{
 });
 </script>
 <script src="../assets/admin/admin.js"></script>
-<script defer src="/assets/site-basket.js?v=20261130-stack"></script>
+<script defer src="/assets/site-basket.js?v=20261203-special-priced"></script>
 </body>
 </html>

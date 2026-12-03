@@ -12,7 +12,7 @@
     {
       "name": "Crevettes Madagascar",
       "unit": "5 pcs",
-      "price": 4.0,
+      "price": 4,
       "key": "crevettes_mad",
       "cat": "crustaces",
       "tags": [
@@ -40,7 +40,7 @@
     {
       "name": "Gambas",
       "unit": "1 pc",
-      "price": 7.0,
+      "price": 7,
       "key": "gambas",
       "cat": "crustaces",
       "tags": [],
@@ -49,7 +49,7 @@
     {
       "name": "Bulots cuits",
       "unit": "10 pcs",
-      "price": 2.0,
+      "price": 2,
       "key": "bulots",
       "cat": "coquillages",
       "tags": [
@@ -77,7 +77,7 @@
     {
       "name": "Pinces de tourteaux",
       "unit": "2 pcs",
-      "price": 8.0,
+      "price": 8,
       "key": "pinces_tourteaux",
       "cat": "crustaces",
       "tags": [],
@@ -86,7 +86,7 @@
     {
       "name": "Langoustines cuites",
       "unit": "5 pcs",
-      "price": 4.0,
+      "price": 4,
       "key": "langoustines",
       "cat": "crustaces",
       "tags": [
@@ -100,7 +100,7 @@
     {
       "name": "Tourteau cuit",
       "unit": "½ pièce",
-      "price": 8.0,
+      "price": 8,
       "key": "tourteau",
       "cat": "crustaces",
       "tags": [],
@@ -109,7 +109,7 @@
     {
       "name": "Palourdes",
       "unit": "6 pcs",
-      "price": 2.0,
+      "price": 2,
       "key": "palourdes",
       "cat": "coquillages",
       "tags": [],
@@ -118,7 +118,7 @@
     {
       "name": "Huîtres",
       "unit": "6 pcs",
-      "price": 4.0,
+      "price": 4,
       "key": "huitres",
       "cat": "coquillages",
       "tags": [],
@@ -127,7 +127,7 @@
     {
       "name": "Gravlax",
       "unit": "2 tranches",
-      "price": 6.0,
+      "price": 6,
       "key": "gravlax",
       "cat": "fume",
       "tags": [
@@ -145,7 +145,7 @@
     {
       "name": "Saumon fumé",
       "unit": "1 tranche",
-      "price": 6.0,
+      "price": 6,
       "key": "saumon_fume",
       "cat": "fume",
       "tags": [
@@ -219,6 +219,26 @@
       "cat": "extras",
       "tags": [],
       "per_person": false
+    }
+  ],
+  "specialProducts": [
+    {
+      "name": "Araignée cuite ½",
+      "unit": "½ pièce",
+      "price": 8,
+      "key": "araignee_cuite_demi"
+    },
+    {
+      "name": "Homard cuit ½",
+      "unit": "½ pièce",
+      "price": 16,
+      "key": "homard_cuit_demi"
+    },
+    {
+      "name": "Langouste cuite ½",
+      "unit": "½ pièce",
+      "price": 18,
+      "key": "langouste_cuite_demi"
     }
   ]
 }

@@ -23,7 +23,8 @@ BASE = Path(__file__).resolve().parent
 SITE = BASE / 'site'
 SEED = json.loads((BASE / 'catalog_seed.json').read_text(encoding='utf-8'))
 PRODUCTS = {p['name']: p for p in SEED['products']}
-SPECIALS = {'Araignée cuite ½', 'Homard cuit ½', 'Langouste cuite ½'}
+SPECIAL_PRODUCTS = {p['name']: p for p in SEED.get('specialProducts', [])}
+SPECIALS = set(SPECIAL_PRODUCTS)
 API_KEY = os.environ.get('EM_SITE_API_KEY', '').strip()
 GOOGLE_PLACE_ID = 'ChIJozMvSiFBAUgR1ufCzTSG1rI'
 GOOGLE_REVIEWS_CACHE = {'at': 0.0, 'data': None}
@@ -262,12 +263,19 @@ def validate(payload):
     if not re.fullmatch(r'(0[7-9]|1[0-3]):(00|30)', customer['pickupTime']):
         raise ValueError('invalid_pickup')
     items, special = order.get('items', []), order.get('specialRequests', [])
-    if not isinstance(items, list) or not isinstance(special, list) or len(items) > len(PRODUCTS) + 2 or len(special) > len(SPECIALS):
+    if (not isinstance(items, list) or not isinstance(special, list)
+            or len(items) > len(PRODUCTS) + len(SPECIALS) + 2 or len(special) > len(SPECIALS)):
         raise ValueError('invalid_items')
     if not items and not special:
         raise ValueError('empty_order')
     if any(not isinstance(s, str) or s not in SPECIALS for s in special):
         raise ValueError('invalid_special_request')
+    # Older pages submitted special pieces as unpriced requests. Convert each
+    # to one priced item, while rejecting a duplicate line for the same piece.
+    item_names = {x.get('name') for x in items if isinstance(x, dict)}
+    if any(name in item_names for name in special):
+        raise ValueError('duplicate_special_item')
+    items_to_normalize = list(items) + [{'name': name, 'quantity': 1} for name in special]
     guests = order.get('guests')
     if type(guests) is not int or not 1 <= guests <= 1000:
         raise ValueError('invalid_guests')
@@ -276,7 +284,7 @@ def validate(payload):
     normalized = []
     seen = set()
     promos = active_promotions()
-    for item in items:
+    for item in items_to_normalize:
         if not isinstance(item, dict):
             raise ValueError('invalid_items')
         quantity = item.get('quantity')
@@ -314,19 +322,26 @@ def validate(payload):
         if not isinstance(item.get('name'), str):
             raise ValueError('invalid_items')
         product = PRODUCTS.get(item['name'])
-        if not product or item['name'] in seen:
+        special_product = SPECIAL_PRODUCTS.get(item['name'])
+        if (not product and not special_product) or item['name'] in seen:
             raise ValueError('invalid_items')
         seen.add(item['name'])
-        price = Decimal(str(product['price']))
+        priced_product = special_product or product
+        price = Decimal(str(priced_product['price']))
         line = price * quantity
         total += line
-        plateau_total += line
-        normalized.append({'name': product['name'], 'unit': product['unit'], 'price': float(price), 'quantity': quantity, 'lineTotal': float(line)})
+        if not special_product:
+            plateau_total += line
+        normalized_item = {'name': priced_product['name'], 'unit': priced_product['unit'], 'price': float(price),
+                           'quantity': quantity, 'lineTotal': float(line)}
+        if special_product:
+            normalized_item['special'] = True
+        normalized.append(normalized_item)
     if normalized and all(x.get('promoId') for x in normalized) and not special:
         customer = dict(customer)
         customer['comment'] = ''
     clean = dict(order)
-    clean.update(items=normalized, specialRequests=list(dict.fromkeys(special)), total=float(total), plateauTotal=float(plateau_total), average=round(float(plateau_total) / guests, 2), giftUnlocked=plateau_total >= 80)
+    clean.update(items=normalized, specialRequests=[], total=float(total), plateauTotal=float(plateau_total), average=round(float(plateau_total) / guests, 2), giftUnlocked=plateau_total >= 80)
     return clean, customer
 
 
