@@ -17,6 +17,7 @@ from flask import Flask, jsonify, request, send_from_directory, redirect, sessio
 from storage import Store, StorageUnavailable
 import order_mail
 import payments
+import closures
 from contact import contact, configured as contact_configured
 
 BASE = Path(__file__).resolve().parent
@@ -46,6 +47,9 @@ def denied():
     if API_KEY and secrets.compare_digest(request.headers.get('X-EM-API-Key', ''), API_KEY):
         return None
     return jsonify(ok=False, error='unauthorized'), 401
+
+
+closures.register(app, store, denied)
 
 
 @app.after_request
@@ -260,6 +264,8 @@ def validate(payload):
         raise ValueError('invalid_pickup')
     if day.weekday() not in (1, 3, 5) or day <= datetime.now(ZoneInfo('Europe/Paris')).date():
         raise ValueError('invalid_pickup')
+    if closures.is_closed(closures.read(store), day.isoformat()):
+        raise ValueError('pickup_closed')
     if not re.fullmatch(r'(0[7-9]|1[0-3]):(00|30)', customer['pickupTime']):
         raise ValueError('invalid_pickup')
     items, special = order.get('items', []), order.get('specialRequests', [])
@@ -363,7 +369,7 @@ def create_order():
     try:
         order, customer = validate(payload)
     except ValueError as error:
-        return jsonify(ok=False, error=str(error), message='Vérifiez les produits, vos coordonnées et le créneau de retrait.'), 400
+        return jsonify(ok=False, error=str(error), message=('Cette date de retrait est fermée. Choisissez une autre date.' if str(error) == 'pickup_closed' else 'Vérifiez les produits, vos coordonnées et le créneau de retrait.')), 400
     request_id = request.headers.get('Idempotency-Key', '') or payload.get('requestId')
     if not isinstance(request_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,100}', request_id):
         return jsonify(ok=False, error='missing_request_id'), 400
@@ -557,6 +563,8 @@ def site_page(name):
     if name in ('index.html', 'commandes/index.html'):
         canonical = 'https://commandes.empoissonnerie.com/' + ('commandes/' if name.startswith('commandes/') else '')
         content = content.replace('</head>', '<link rel="canonical" href="' + canonical + '"></head>', 1)
+    if name == 'commandes/informations.html':
+        content = content.replace('</head>', '<script src="/assets/pickup-closures.js?v=1" defer></script></head>', 1)
     if name in ('commandes/informations.html', 'commandes/confirmation.html'):
         content = content.replace('</head>', '<script src="/assets/order-context.js?v=20261126-promo" defer></script></head>', 1)
     return app.response_class(content, mimetype='text/html', headers={'Cache-Control': 'no-store'})
@@ -592,3 +600,4 @@ if os.environ.get('EM_CLOUD_SITE_TOKEN'):
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=int(os.environ.get('PORT', '8765')))
+

@@ -187,7 +187,8 @@ def register_payments(app, store, validate, make_record):
             attempt = payments.draft(make_record(order,customer), request_id, digest)
         except ValueError as error:
             code = str(error)
-            message = ('Ajoutez une adresse e-mail pour recevoir votre confirmation.' if code == 'email_required' else
+            message = ('Cette date de retrait est fermée. Revenez aux informations pour choisir une autre date.' if code == 'pickup_closed' else
+                       'Ajoutez une adresse e-mail pour recevoir votre confirmation.' if code == 'email_required' else
                        'Le panier est trop petit pour un acompte par carte (minimum 0,50 €).' if code == 'deposit_too_small' else
                        'Vérifiez votre sélection, vos coordonnées et le créneau de retrait.')
             return jsonify(ok=False,error=code,message=message), (409 if code=='idempotency_conflict' else 400)
@@ -277,3 +278,4 @@ def register_payments(app, store, validate, make_record):
         return jsonify(ok=True)
 
     return payments
+
